@@ -52,6 +52,43 @@ npm run build
 
 This runs the `build` script in every workspace (`shared` typechecks, `api` emits to `dist/`, `web` emits to `dist/`).
 
+## Tests
+
+API specs run under the club timezone (ART), so set `TZ` for reproducible dates:
+
+```bash
+TZ=America/Argentina/Buenos_Aires npm test --workspace=api
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:TZ='America/Argentina/Buenos_Aires'; npm test --workspace=api
+```
+
+Web unit and component tests use Vitest + Testing Library (no watch in CI):
+
+```bash
+npm test --workspace=web
+npm run test:watch --workspace=web
+```
+
+The Playwright E2E specs are a manual check, not part of CI: they need the dev server on `:5173` and Clerk credentials.
+
+Playwright's browser binaries are **test-only**: `npm install` does not download them, and the app itself (dev server, build, runtime) does not need them. Install them once per machine before the first E2E run:
+
+```bash
+npx playwright install chromium
+# On Linux, if system libraries are missing:
+npx playwright install --with-deps chromium
+```
+
+Then run the suite:
+
+```bash
+npm run test:e2e --workspace=web
+```
+
 ## Database (Prisma)
 
 `apps/api` uses Prisma ORM v7 with the `@prisma/adapter-pg` driver adapter. Two connection strings are required in `apps/api/.env` (see `apps/api/.env.example`):

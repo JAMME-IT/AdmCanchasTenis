@@ -19,6 +19,7 @@ import {
   ApiQuery,
   ApiTags,
 } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import type { Response } from 'express';
 import type { AuthContext } from '../auth/auth.types';
 import { AllowIncompleteProfile } from '../auth/decorators/allow-incomplete-profile.decorator';
@@ -134,6 +135,7 @@ export class UsuariosController {
   }
 
   @Post('completar-perfil')
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
   @AllowIncompleteProfile()
   @ApiOperation({ summary: 'Alta del usuario de dominio tras el sign-up en Clerk (RF-1)' })
   @ApiCreatedResponse({ type: UsuarioSchema, description: 'Perfil creado' })

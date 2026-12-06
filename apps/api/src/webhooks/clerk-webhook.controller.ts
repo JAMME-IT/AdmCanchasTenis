@@ -9,6 +9,7 @@ import {
   type RawBodyRequest,
 } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import type { Request } from 'express';
 import { Webhook } from 'svix';
 import { Public } from '../auth/decorators/public.decorator';
@@ -37,6 +38,7 @@ export class ClerkWebhookController {
 
   @Public()
   @Post('clerk')
+  @Throttle({ default: { limit: 60, ttl: 60_000 } })
   @HttpCode(200)
   @ApiOperation({
     summary: 'Webhook de Clerk (firma svix): sincroniza email y aplica la baja logica',

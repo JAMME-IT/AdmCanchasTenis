@@ -104,3 +104,6 @@ API viva), hardening de seguridad (va en una rama siguiente).
 - 2026-12-05: entrega. Commit `3d7af0e` (`test(ci): suma los specs de la API al CI y agrega Vitest en el front`)
   y PR **#25** (https://github.com/JAMME-IT/AdmCanchasTenis/pull/25), abierto contra `main` para revisión del
   equipo. `main` local intacta.
+- 2026-12-05: verificación manual del PO: API en verde, web 24/24 y **E2E en verde** tras `npx playwright install`.
+  Se documentó en el README que los browsers de Playwright son **test-only** (no los baja `npm install` y no los
+  necesita dev/build/runtime); el install queda como paso manual previo al E2E. CI del PR #25 en verde.

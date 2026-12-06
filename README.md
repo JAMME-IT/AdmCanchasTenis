@@ -75,6 +75,16 @@ npm run test:watch --workspace=web
 
 The Playwright E2E specs are a manual check, not part of CI: they need the dev server on `:5173` and Clerk credentials.
 
+Playwright's browser binaries are **test-only**: `npm install` does not download them, and the app itself (dev server, build, runtime) does not need them. Install them once per machine before the first E2E run:
+
+```bash
+npx playwright install chromium
+# On Linux, if system libraries are missing:
+npx playwright install --with-deps chromium
+```
+
+Then run the suite:
+
 ```bash
 npm run test:e2e --workspace=web
 ```

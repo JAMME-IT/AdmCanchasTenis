@@ -89,6 +89,15 @@ Then run the suite:
 npm run test:e2e --workspace=web
 ```
 
+## Security
+
+Full P0/P1 hardening notes, accepted risks and verification steps live in [`docs/SECURITY.md`](docs/SECURITY.md).
+
+- The API validates its environment at boot: `DATABASE_URL` and `CLERK_SECRET_KEY` are always required; `CORS_ORIGIN` and `CLERK_AUTHORIZED_PARTIES` are also required in production.
+- API docs (`/api/docs`) are disabled in production unless `ENABLE_API_DOCS=true`.
+- Rate limiting: 100 req/min globally, 20/min for `POST /usuarios/completar-perfil` and 60/min for the Clerk webhook.
+- Audit gate: `npm audit --omit=dev --audit-level=critical`.
+
 ## Database (Prisma)
 
 `apps/api` uses Prisma ORM v7 with the `@prisma/adapter-pg` driver adapter. Two connection strings are required in `apps/api/.env` (see `apps/api/.env.example`):

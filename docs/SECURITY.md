@@ -2,8 +2,9 @@
 
 > Rama: `chore/security-hardening` (stacked sobre `chore/testing-ci`, PR #25).
 > Alcance: **P0 (hardening del API)** + **P1 (rate limiting, dependencias y CI)**.
-> Fuera de alcance: P2 (CSP del front, DB least privilege/RLS, logging estructurado) y P3 (migración
-> mayor Nest 11/12 + Swagger 12). Ver §8.
+> Fuera de este trabajo: P2 (CSP del front, DB least privilege/RLS, logging estructurado) y P3 (migración
+> mayor Nest 11/12 + Swagger 12). Quedan solo como **sugerencias a futuro**, sujetas a que el equipo las
+> apruebe. Ver §8.
 
 Este documento explica **qué se cambió, por qué, cómo se verificó y qué riesgos quedan aceptados**.
 Está pensado para que un compañero pueda revisar el PR sin reconstruir el contexto.
@@ -41,7 +42,7 @@ Está pensado para que un compañero pueda revisar el PR sin reconstruir el cont
    `Referrer-Policy: no-referrer`, `Strict-Transport-Security`, `Cross-Origin-Opener-Policy`,
    `X-DNS-Prefetch-Control`, etc. Se eliminó `X-Powered-By`.
    - La **CSP de Helmet queda deshabilitada a propósito**: el API sirve JSON; el único HTML es Scalar
-     (dev-only) y la CSP del front se define en el host (P2).
+     (dev-only) y la CSP del front se define en el host (sugerencia P2, ver §8).
 2. **Validación estricta**: `ValidationPipe` ahora usa `whitelist: true` +
    `forbidNonWhitelisted: true` + `transform: true`. Un body con campos desconocidos responde **400**
    en vez de descartarlos en silencio.
@@ -196,7 +197,7 @@ Ninguna es explotable directamente en los flujos actuales, pero quedan documenta
 
 | Paquete | Severidad | Por qué queda | Mitigación actual |
 |---|---|---|---|
-| `@nestjs/platform-express`, `@nestjs/core` | high/moderate | Fix requiere Nest 12 (major) | Se planifica en P3 |
+| `@nestjs/platform-express`, `@nestjs/core` | high/moderate | Fix requiere Nest 12 (major) | Sugerencia P3 (no aprobada) |
 | `body-parser` | high | Vía `@nestjs/platform-express`; DoS con bodies comprimidos/límites inválidos | Rate limiting 100/min + límite default 100 kb de Express |
 | `multer` | high | Vía `@nestjs/platform-express`; el API **no tiene uploads** | Path no usado |
 | `@nestjs/swagger`, `js-yaml`, `lodash` | high | Fix requiere Swagger 12 (major) | Los docs están **apagados en producción**; el código de generación no corre |
@@ -206,7 +207,7 @@ Ninguna es explotable directamente en los flujos actuales, pero quedan documenta
 | `qs` | moderate | Parser de query de Express | Sin entrada directa controlada por el usuario en el API |
 
 **Decisión**: no usar `npm audit fix --force` (rompería Nest/Swagger/schedule). La migración mayor
-se planifica en P3 y se valida con la suite completa.
+queda como **sugerencia P3** (no aprobada); si el equipo la encara, se valida con la suite completa.
 
 ---
 
@@ -221,9 +222,12 @@ se planifica en P3 y se valida con la suite completa.
 
 ---
 
-## 8. Roadmap pendiente
+## 8. Sugerencias a futuro (no forman parte de este trabajo)
 
-### P2
+> Estos puntos **no están aprobados ni agendados**. Se listan solo como ideas por si el equipo decide
+> encararlos más adelante. No hay compromiso de implementación en esta rama ni en el corto plazo.
+
+### Sugerencia P2
 - **CSP y headers del front en el host** (Vercel/Netlify/`_headers`): `default-src 'self'`,
   `connect-src` API + Clerk, `script-src` Clerk, `style-src` compatible con el `<style>` inline de
   `Skeleton`, `frame-ancestors 'none'`. Requiere definir el host de deploy.
@@ -231,7 +235,7 @@ se planifica en P3 y se valida con la suite completa.
 - DB: usuario de aplicación con least privilege (hoy es el owner `postgres`) y evaluar RLS en Supabase.
 - Logging estructurado con redacción de `Authorization`/tokens y correlation ID (se solapa con ACT-52).
 
-### P3
+### Sugerencia P3
 - **Nest 10 → 11/12 + Swagger 12** (y evaluar `@nestjs/schedule@12` y un patch de Prisma 7) para cerrar
   los highs que no tienen fix no-breaking. Plan separado, con QA completo.
 

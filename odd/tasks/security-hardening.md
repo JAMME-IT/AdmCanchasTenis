@@ -14,8 +14,9 @@ Implementar dos bloques de seguridad acordados con el PO:
 - **P1 — Rate limiting, dependencias y CI**: throttling global y en endpoints sensibles,
   `npm audit fix`, gate de auditoría crítica en CI y Dependabot.
 
-Fuera de alcance (P2/P3, ramas futuras): CSP del front, DB least privilege/RLS, logging
-estructurado y migración mayor Nest 11/12 + Swagger 12.
+Fuera de este trabajo (P2/P3): CSP del front, DB least privilege/RLS, logging estructurado y migración
+mayor Nest 11/12 + Swagger 12. Quedan solo como **sugerencias a futuro**, sujetas a aprobación del equipo;
+no hay compromiso de implementarlas.
 
 ## Problem / Why
 
@@ -55,14 +56,14 @@ CORS allowlist, DTOs con `whitelist`), pero faltan controles de defensa en profu
 
 ### Documentación
 - `docs/SECURITY.md` (nuevo): qué se hizo, variables, cambios de comportamiento, riesgos aceptados,
-  verificación manual y roadmap P2/P3.
+  verificación manual y sugerencias P2/P3 (no aprobadas).
 - `README.md`: sección corta de seguridad con link a `docs/SECURITY.md`.
 - `odd/tasks/security-hardening.md`: este documento.
 
 ## Constraints / decisiones
 
 - **Helmet con CSP deshabilitada**: el API sirve JSON; el único HTML es Scalar (dev-only). La CSP del front
-  va en el host (P2). Igual se aplican el resto de headers.
+  va en el host (sugerencia P2). Igual se aplican el resto de headers.
 - **Env validation hand-rolled**: sin dependencia nueva; `assertValidEnv()` se llama en `bootstrap()`, no al
   importar, para no romper los specs unitarios.
 - **Requeridos**: `DATABASE_URL` y `CLERK_SECRET_KEY` siempre; `CORS_ORIGIN` y `CLERK_AUTHORIZED_PARTIES`
@@ -73,7 +74,7 @@ CORS allowlist, DTOs con `whitelist`), pero faltan controles de defensa en profu
 - **Rate limiting**: global 100 req/min por IP; `completar-perfil` 20/min; webhook Clerk 60/min.
   `ThrottlerGuard` va antes de auth para limitar también requests sin token.
 - **Audit gate**: CI falla solo con severidad `critical` (después del fix no queda ninguna). Los `high`
-  restantes son de Nest/Swagger 12 y se documentan como riesgo aceptado hasta P3.
+  restantes son de Nest/Swagger 12 y se documentan como riesgo aceptado hasta que el equipo apruebe P3 (sugerencia, no aprobada).
 - **`PORT` configurable**: `PORT` (default `3000`) permite levantar una segunda instancia para smoke
   tests sin pisar el server de desarrollo. No cambia el default.
 - **Sin cambios funcionales**: no se toca ningún endpoint exitoso, pantalla ni schema de DB.
@@ -151,7 +152,7 @@ CORS allowlist, DTOs con `whitelist`), pero faltan controles de defensa en profu
     depende de `file-type@20.4.1`, con advisories moderate de DoS). Se fijó el estado seguro con
     `npm install -w api @nestjs/common@^10.4.22`, eliminando el advisory de RCE. Los `high` restantes
     (Nest 12/Swagger 12/prisma/effect/body-parser/multer/js-yaml/lodash) solo se resuelven con major
-    (`--force`) y quedan como riesgo aceptado hasta P3.
+    (`--force`) y quedan como riesgo aceptado hasta que el equipo apruebe P3 (sugerencia).
   - `.github/workflows/ci.yml`: `permissions: contents: read` a nivel workflow y
     `npm audit --omit=dev --audit-level=critical` inmediatamente después de `npm ci`.
   - `.github/dependabot.yml` (nuevo): npm semanal (grupo minor/patch, límite 5 PRs) + github-actions semanal.

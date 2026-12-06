@@ -10,6 +10,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      TZ: America/Argentina/Buenos_Aires
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,4 +24,6 @@ jobs:
       - run: npm run db:generate --workspace=api
         env:
           DIRECT_URL: postgresql://ci:ci@localhost:5432/ci
+      - run: npm test --workspace=api
       - run: npm run build
+      - run: npm test --workspace=web

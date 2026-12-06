@@ -168,3 +168,7 @@ CORS allowlist, DTOs con `whitelist`), pero faltan controles de defensa en profu
   - Se agregó `PORT` configurable (default 3000) a `main.ts` y `.env.example` para correr instancias de
     smoke sin pisar el server de desarrollo del puerto 3000.
   - Documentación final en `docs/SECURITY.md` + sección `## Security` del README.
+- 2026-12-06 (entrega): commits `5ccc48f` (P0/P1 API), `1c1e9ac` (CI/Dependabot) y `8d632a8` (docs).
+  PR **#26** (https://github.com/JAMME-IT/AdmCanchasTenis/pull/26), stacked sobre `chore/testing-ci` (#25);
+  se rebasa y retargetea a `main` cuando #25 se mergee. CI de #26 en verde con el audit gate incluido.
+  `main` intacta.

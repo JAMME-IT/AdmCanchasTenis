@@ -101,3 +101,6 @@ API viva), hardening de seguridad (va en una rama siguiente).
   `npm run build --workspace=web` → `tsc && vite build` OK (solo warning preexistente de chunk >500 kB);
   `npm test --workspace=api` con `TZ=America/Argentina/Buenos_Aires` → exit 0.
   `git status`/`git diff --stat` limitados a las superficies autorizadas (sin cambios en `apps/api`).
+- 2026-12-05: entrega. Commit `3d7af0e` (`test(ci): suma los specs de la API al CI y agrega Vitest en el front`)
+  y PR **#25** (https://github.com/JAMME-IT/AdmCanchasTenis/pull/25), abierto contra `main` para revisión del
+  equipo. `main` local intacta.
